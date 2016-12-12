@@ -7,7 +7,7 @@ Welcome to the Global Mass project wiki page!
 More to come...
 
 ## How to install the MVST package
-The MVST pakage by Andrew can be installed for latest R by following the step [***here***](https://bitbucket.org/ZheSha/globalmass_code/wiki/Installing%20MVST)
+The MVST pakage by Andrew can be installed for latest R by following the step [***here***](https://github.com/shazhe/glbm/wiki/Install-MVST)
 
 ## Current Work
 
