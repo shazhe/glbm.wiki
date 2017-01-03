@@ -32,3 +32,8 @@ So given the mesh grid, we need to find the corresponding *C*, *G*, *K* and then
 ## How to find *Q* by INLA and MVST?
 In the following we summarise how to find the basis function and Gaussian weights and the connection of the two packages.
 
+
+### INLA
+
+
+### MVST
