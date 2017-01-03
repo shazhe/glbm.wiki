@@ -27,3 +27,8 @@ By using the Neumann boundary conditions (zero normal derivative at the boundary
 
 ![Q_{\alpha, \kappa^2} = K_{\kappa^2} C^{-1} Q_{\apha-2, \kappa^2} C^{-1} K_{\kappa^2}, \alpha = 3,4, \dots](http://mathurl.com/zotzgp5.png)
 
+So given the mesh grid, we need to find the corresponding *C*, *G*, *K* and then the precision matrix *Q* of the Gaussian weights *w* to represent the finite element solution. 
+
+## How to find *Q* by INLA and MVST?
+In the following we summarise how to find the basis function and Gaussian weights and the connection of the two packages.
+
