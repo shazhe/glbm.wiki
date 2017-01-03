@@ -11,7 +11,7 @@ For GMRF on a irregular grid, the stochastic weak solution has a finite element 
 
 ![x(u) = \sum_{k=1}^n \psi_k(u)w_k](http://mathurl.com/z75erdj.png)
 
-for some chosen basis functions $\{\psi_k\}$ and Gaussian-distributed weights $\{w_k\}$. We simply choose $\psi_k$ to be piecewise linear in each triangles. Then by choose appropriate test function $\phi_k$ for a given $\alpha$ value, we can find the precision matrix for the Gaussian weights $w$ in a recursive way. In the paper, this requires to find the matrices, C, G K
+for some chosen basis functions $\{\psi_k\}$ and Gaussian-distributed weights $\{w_k\}$. We simply choose $\psi_k$ to be piecewise linear in each triangles. Then by choose appropriate test function $\phi_k$ for a given $\alpha$ value, we can find the precision matrix for the Gaussian weights $w$ in a recursive way. In the paper, this requires to find the matrices, *C*, *G*, *K*
 
 ![C_{ij} = \langle \psi_i\psi_j \rangle](http://mathurl.com/hs7hvgj.png)
 
