@@ -21,4 +21,9 @@ for some chosen basis functions $\{\psi_k\}$ and Gaussian-distributed weights $\
 
 By using the Neumann boundary conditions (zero normal derivative at the boundary), we have 
 
-$$ Q$$
+![Q_{1,\kappa^2} = K_{\kappa^2}](http://mathurl.com/jzebg3m.png)
+
+![Q_{2,\kappa^2} = K_{\kappa^2} C^{-1} K_{\kappa^2}](http://mathurl.com/ze6araz.png)
+
+![Q_{\alpha, \kappa^2} = K_{\kappa^2} C^{-1} Q_{\apha-2, \kappa^2} C^{-1} K_{\kappa^2}, \alpha = 3,4, \dots](http://mathurl.com/zotzgp5.png)
+
