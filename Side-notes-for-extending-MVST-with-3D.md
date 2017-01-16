@@ -13,6 +13,6 @@ In the following we discuss the 3 situations separately. Dig the source code for
 No change is needed -- simply use an identity matrix with the correct size as `Cmat`.
 
 ## Observation points different from the process points 
-
+A quick fix is to use the inla.spde.make.A which is exactly what FindC tries to do but it does not deal with change of support issue.
 
 ## Observation points with different support from the process points
