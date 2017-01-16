@@ -7,12 +7,16 @@ MVST uses the function `infer` for inference on a `Graph_2nodes` object which is
  2. we want to do inference at points different from the observation points;
  3. we want to do inference at spatial unit that has different support from the observations.
 
-In the following we discuss the 3 situations separately. Dig the source code for the `initialize` method for `LinkGO` object, which calls `.find_inc_matrix` which calls `FindC`. 
+In the following we discuss the 3 situations separately. 
+
+Digging into the source code for the `initialize` method for `LinkGO` object, we can find it calls `.find_inc_matrix` which calls `FindC` when no Cmat is supplied by the user. For uni-variate spatial process, the function calls .find_inc_matrix once and output the Cmat. For multi-variate processes, Cmat is found for each process and then column-bind. For spatial-temporal VAR processes, Cmat is found for each time point and then diagonal-bind.
  
+Now let's see what to do with `Cmat`.
+
 ## Observation points same as the process points
 No change is needed -- simply use an identity matrix with the correct size as `Cmat`.
 
 ## Observation points different from the process points 
-A quick fix is to use the inla.spde.make.A which is exactly what FindC tries to do but it does not deal with change of support issue.
+A quick fix is to use the `inla.spde.make.A` which is exactly what `FindC` tries to do but it does not deal with change of support issue.
 
 ## Observation points with different support from the process points
