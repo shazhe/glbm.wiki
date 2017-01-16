@@ -7,7 +7,7 @@ MVST uses the function `infer` for inference on a `Graph_2nodes` object which is
  2. we want to do inference at points different from the observation points;
  3. we want to do inference at spatial unit that has different support from the observations.
 
-In the following we discuss the 3 situations separately.
+In the following we discuss the 3 situations separately. Dig the source code for the `initialize` method for `LinkGO` object, which calls `.find_inc_matrix` which calls `FindC`. 
  
 ## Observation points same as the process points
 No change is needed -- simply use an identity matrix with the correct size as `Cmat`.
