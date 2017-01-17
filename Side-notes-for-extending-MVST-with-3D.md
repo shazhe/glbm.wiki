@@ -39,4 +39,6 @@ Another problem is that INLA can only do model of order 1 and 2 at the moment, n
 A quick fix is to use the `inla.spde.make.A` which is exactly what `FindC` tries to do but it does not deal with change of support issue.
 
 ## Observation points with different support from the process points
-Suppose we want to predict at a resolution lower than the true process, say a pre-defined list of areas or grids. We first predict at points on high resolution grids, then numerically integrate these values to get the area average.
+Suppose we want to predict at a resolution lower than the true process, say a pre-defined list of areas or grids. 
+- First we predict at points from high resolution grids.
+- Then for each area unit, we numerically integrate the point values within that area to get the average.
