@@ -42,6 +42,9 @@ A quick fix is to use the `inla.spde.make.A` which is exactly what `FindC` tries
 C2 <- inla.spde.make.A(mesh = GMRFmesh, loc = Obsloc)
 L2 <- link(GMRF, obs, Cmat = C2)
 ```
+
+This is integrated in to the function `.find_inc_matrix` for 3D object.
+
 ## Observation points with different support from the process points
 Suppose we want to predict at a resolution lower than the true process, say a pre-defined list of areas or grids. 
 - First we predict at points from high resolution grids.
