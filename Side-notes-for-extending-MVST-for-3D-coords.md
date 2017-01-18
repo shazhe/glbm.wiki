@@ -50,4 +50,4 @@ Suppose we want to predict at a resolution lower than the true process, say a pr
 - First we predict at points from high resolution grids.
 - Then for each area unit, we numerically integrate the point values within that area to get the average.
 
-*Work on going*
+***ongoing work...***
