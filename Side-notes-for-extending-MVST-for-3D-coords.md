@@ -32,6 +32,7 @@ L1 <- link(myGbs, obs) # create the LinkGO object
 Here we modified the `initFEbasis` to discriminate between 2D and 3D meshes: we keep the code for 2D and add an extra column for the 3rd coordinates in the `df`. 
 
 [***Simulation 1***](https://shazhe.github.io/PvsObs1.html)
+
 [***Results 1***](https://shazhe.github.io/posterior1.html)
 
 ***Discussion:*** I don't quite understand why there is a chunk of codes in `initFEbasis` for finding the veronoi diagram based on the given locations, since the result is not used later and isn't that the mesh should have already included the result for triangulation etc? 
@@ -49,6 +50,7 @@ L2 <- link(GMRF, obs, Cmat = C2)
 This is integrated in to the function `.find_inc_matrix` for 3D object.
 
 [***Simulation 2***](https://shazhe.github.io/PvsObs2.html)
+
 [***Results 2***](https://shazhe.github.io/posterior2.html)
 
 ## Observation points with different support from the process points
