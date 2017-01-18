@@ -38,6 +38,10 @@ Another problem is that INLA can only do model of order 1 and 2 at the moment, n
 ## Observation points different from the process points 
 A quick fix is to use the `inla.spde.make.A` which is exactly what `FindC` tries to do but it does not deal with change of support issue.
 
+```R
+C2 <- inla.spde.make.A(mesh = GMRFmesh, loc = Obsloc)
+L2 <- link(GMRF, obs, Cmat = C2)
+```
 ## Observation points with different support from the process points
 Suppose we want to predict at a resolution lower than the true process, say a pre-defined list of areas or grids. 
 - First we predict at points from high resolution grids.
