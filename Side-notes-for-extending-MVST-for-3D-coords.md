@@ -47,7 +47,7 @@ C2 <- inla.spde.make.A(mesh = GMRFmesh, loc = Obsloc)
 L2 <- link(GMRF, obs, Cmat = C2)
 ```
 
-This is integrated in to the function `.find_inc_matrix` for 3D object.
+This is integrated into the function `.find_inc_matrix` for 3D object.
 
 [***Simulation 2***](https://shazhe.github.io/PvsObs2.html)
 
