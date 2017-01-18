@@ -48,6 +48,9 @@ This is integrated in to the function `.find_inc_matrix` for 3D object.
 ## Observation points with different support from the process points
 Suppose we want to predict at a resolution lower than the true process, say a pre-defined list of areas or grids. 
 - First we predict at points from high resolution grids.
+ - use a dense grid for predicting the posterior processes.
 - Then for each area unit, we numerically integrate the point values within that area to get the average.
+ - Find which area unit a grid point belongs to
+ - For each area sum up the weighted grid point value as the areal value
 
-***ongoing work...***
+***ongoing code work...***
