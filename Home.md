@@ -25,5 +25,5 @@ The folder "Mesh" contains examples and test for meshing using the INLA package.
 We try to apply and test the previous [**MVST**](https://sites.google.com/site/wwwratesantarcticanet/home) framework with simulated data on the globe.
 
 * :white_check_mark: simulate data on the generated crude mesh [***Results can be found here 1***](https://shazhe.github.io/PvsObs1.html) [***Results can be found here 2***](https://shazhe.github.io/PvsObs2.html)
-* :white_check_mark:  test the framework on the simulated data [***Results can be found here 1***](https://shazhe.github.io/posterior1.html) [***Results can be found here 1***](https://shazhe.github.io/posterior2.html)
+* :white_check_mark:  test the framework on the simulated data [***Results can be found here 1***](https://shazhe.github.io/posterior1.html) [***Results can be found here 2***](https://shazhe.github.io/posterior2.html)
 
