@@ -33,7 +33,7 @@ Here we modified the `initFEbasis` to discriminate between 2D and 3D meshes: we 
 
 [***Simulation 1***](https://shazhe.github.io/PvsObs1.html)
 
-[***Results 1***](https://shazhe.github.io/posterior1.html)
+[***Result 1***](https://shazhe.github.io/posterior1.html)
 
 ***Discussion:*** I don't quite understand why there is a chunk of codes in `initFEbasis` for finding the veronoi diagram based on the given locations, since the result is not used later and isn't that the mesh should have already included the result for triangulation etc? 
 
@@ -51,7 +51,7 @@ This is integrated in to the function `.find_inc_matrix` for 3D object.
 
 [***Simulation 2***](https://shazhe.github.io/PvsObs2.html)
 
-[***Results 2***](https://shazhe.github.io/posterior2.html)
+[***Result 2***](https://shazhe.github.io/posterior2.html)
 
 ## Observation points with different support from the process points
 Suppose we want to predict at a resolution lower than the true process, say a pre-defined list of areas or grids. 
