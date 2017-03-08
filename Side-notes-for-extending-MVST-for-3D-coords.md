@@ -13,7 +13,7 @@ Digging into the source code for the `initialize` method for `LinkGO` object, we
  
 Now let's see what to do with `Cmat`.
 
-Assume the true process is X(s) is a Gaussian process with mean mu(s) and covariance function defined by the Matern kernel. For computational convenience, we approximate this Gaussian process over a finite domain, say D0, by a Gaussian Markov random field X*(S1), where S1 is a finite set of points within D0 that generates some triangular mesh T. We have observations Y(S2), and we know that Y(S2) = X(S2) + error. The spatial unit set S2 can be
+Assume the true process is X(s) is a Gaussian process with mean mu(s) and covariance function defined by the Matern kernel. For computational convenience, we approximate this Gaussian process over a finite domain, say D0, by a Gaussian Markov random field X*(S1), where S1 is a finite set of points within D0 that generates some triangular mesh T. We have observations Y(S2), and we know that Y(S2) = X(S2) + error. To get Y(S2) we need to X(S2) which can be approximate by X*(S2) and if S1 != S2, then we need to interpolate X*(S2) from X*(S1) and thus requires a matrix `Cmat` for the transformation. The following discuss different situations.
 
 ## Same support
  ***S1 = S2***,  the observations are exactly the vertex of the triangle mesh, then C is an identity matrix (possibly with a scalar coefficient, but we consider this coefficient to be 1 only).
@@ -99,14 +99,45 @@ In ***INLA***, the C matrix is given by the function `inla.spde.make.A` which us
 
 ### Different units
 #### 1. ***S1 are points, S2 are polygons***, the observations are polygons or grid of lower resolution. 
+Consider a particular polygon in the observation set, say D_i, then we can get the value of Y(D_i) by the grid sum
+
+```
+Y(D_i) = sum(Y(S_i))*area(grid)
+```
+
+The expected value of Y(D_i) can be approximated by
+
+```
+E(Y(D_i)) = sum(X(S_i)) * area(grid) = sum(C_i %*% X*(S1)) = 1 %*% C_i X*(S1) * area(grid)
+Cmat = rbind(area(grid) * 1 %*% C_i) = rbind(colSums(C_i) * area(grid))
+```
+
+The above is what has been implemented in MVST and the package uses a sparse matrix representation.
+
 
 #### 2. ***S1 are polygons, S2 are points***, the process interested have lower resolution than the observation. 
+Here the true process are discrete by construction, then `Cmat` finds the polygon where S2 falls and use the polygon value (if averaged) or the polygon average (if aggregated)as the point value.
+
 
 #### 3. ***S1 and S2 are both polygons***, but have different resolutions and/or misaligned.
+Find the polygons where a polygon in S2 have over lap with, then use the use the ratio of overlapped area as weight in Cmat.
 
-Suppose we want to predict at a resolution lower than the true process, say a pre-defined list of areas or grids. 
-- First we predict at points from high resolution grids.
- - use a dense grid for predicting the posterior processes.
-- Then for each area unit, we numerically integrate the point values within that area to get the average.
- - Find which area unit a grid point belongs to
- - For each area sum up the weighted grid point value as the areal value
+
+***
+## Bayesian update
+> Summary of model
+>> True Process GP: X(s) ~ GP(mu(s), K_nu(rho, sigma))
+>> Approximate the GP by GMRF: X(S1) ~ N(mu1, inv(Q1))
+>> Observations: Y(S2) = CX(S1) + error, error ~ Wn(0, S)
+
+If given all the parameter value, we can have Bayesian prediction for the true process at S1 or any given set of points S3
+> Bayesian update at S1
+>> X_new(S1) | Y(S2), theta ~ N(mu_new, inv(Q_new))
+
+>> Q_new = t(C) %*% S %*% C, mu_new = t(C) %*% S %*% Y(S2) + Q1 %*% mu1
+
+
+> Bayesian update at S3
+>> Update at S1 X_new(S1) | Y(S2), theta
+
+>> X_new(S2) | Y(S2), theta = Ct %*% S1 X_new(S1) | Y(S2), theta, where Ct can be found by the similar way described above.
